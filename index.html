@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSCA Mock - onlayn məşq imtahanı</title>
+<meta name="description" content="Vaxtlı CSCA mock imtahanları: riyaziyyat və fizika. 48 sual, 60 dəqiqə, izahlı cavab açarı.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">CSCA</span><span class="brand-sub">Mock</span></div>
+  <div class="topbar-right" id="topbarRight">Məşq imtahanı</div>
+</header>
+
+<!-- HOME -->
+<section id="homeView">
+  <div class="page">
+    <h1>CSCA mock imtahanları</h1>
+    <p class="lead">60 dəqiqəlik, 48 suallıq məşq imtahanıdır. Sualı cavablayırsan, istəsən növbətiyə baxmaq üçün işarələyirsən, təhvil verəndə balını və hər sualın izahını görürsən.</p>
+
+    <div class="name-row">
+      <label for="candName">Adınız</label>
+      <input id="candName" type="text" placeholder="Adınızı yazın" autocomplete="name" maxlength="60">
+      <span class="hint">Adın imtahan panelində görünür.</span>
+    </div>
+
+    <div id="homeError" class="error-box" hidden>Sual bazası yüklənmədi. Səhifəni yeniləyib bir daha yoxlayın.</div>
+    <div id="examList" class="exam-list" aria-label="İmtahanlar"></div>
+
+    <p class="source-note">Suallar bu kompüterdəki <code>CSCA_mock_math_practice.html</code> və <code>score-report-CSCA-2026-9560.html</code> (Physics Trial 002) fayllarından götürülüb. Bu rəsmi CSCA saytı deyil, məşq üçündür.</p>
+  </div>
+</section>
+
+<!-- EXAM -->
+<section id="examView" hidden>
+  <div class="examhead">
+    <h2 id="examTitle">CSCA Mock</h2>
+    <div class="timerbox"><span>Qalan vaxt:</span><span id="timer" role="timer" aria-label="Qalan vaxt">01:00:00</span></div>
+    <button id="submitBtn" class="submit-btn" type="button">Təhvil ver</button>
+  </div>
+
+  <div class="wrap">
+    <aside class="panel" aria-label="İmtahan paneli">
+      <div class="idblock">
+        <div><b>AD:</b> <span id="candLabel">-</span></div>
+        <div><b>İmtahan:</b> <span id="panelExam">-</span></div>
+      </div>
+      <div class="counts"><span>Cəmi: <span id="totCount">48</span> sual</span><span>Cavablanıb: <span id="ansCount">0</span></span></div>
+      <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+      <div class="legend">
+        <span><i class="sw un"></i>Cavabsız</span>
+        <span><i class="sw done"></i>Cavablanıb</span>
+        <span><i class="sw mark"></i>İşarələnib</span>
+      </div>
+      <nav id="navGrid" class="navgrid" aria-label="Sual naviqasiyası"></nav>
+    </aside>
+
+    <main class="main">
+      <div class="qhead">
+        <button class="star" id="markBtn" type="button" aria-pressed="false" title="Sualı işarələ" aria-label="Sualı işarələ">&#9733;</button>
+        <span class="qlabel" id="qLabel">Sual 1</span>
+        <span class="qmeta" id="qMeta" hidden></span>
+        <span class="qhead-spacer"></span>
+        <button class="btn prev" id="prevBtn" type="button">&lt; Əvvəlki</button>
+        <button class="btn next" id="nextBtn" type="button">Növbəti &gt;</button>
+        <button class="btn fontbtn" id="fontDown" type="button" aria-label="Şrifti kiçilt">A<sup>-</sup></button>
+        <button class="btn fontbtn" id="fontUp" type="button" aria-label="Şrifti böyüt">A<sup>+</sup></button>
+      </div>
+      <div class="instr" id="instr">Hər sualın dörd variantı var, yalnız biri doğrudur.</div>
+      <div class="card">
+        <div class="qtext" id="qText"></div>
+        <div class="opts" id="opts" role="radiogroup" aria-label="Cavab variantları"></div>
+      </div>
+      <p class="autosave-note">Cavabların bu brauzerdə avtomatik saxlanılır. Səhifəni yeniləsən də imtahan qaldığı yerdən davam edir.</p>
+    </main>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="resultView" hidden>
+  <div class="page">
+    <h1>Nəticəniz</h1>
+    <div id="resultBox"></div>
+    <div class="result-actions">
+      <button class="btn next big" id="againBtn" type="button">Yenidən başla</button>
+      <button class="btn prev big" id="homeBtn" type="button">Ana səhifə</button>
+      <button class="btn prev big" id="printBtn" type="button">Çap et</button>
+    </div>
+    <div class="filter-row" role="group" aria-label="Cavabları süzgəc">
+      <button type="button" class="filter-btn on" data-filter="all" aria-pressed="true">Hamısı</button>
+      <button type="button" class="filter-btn" data-filter="correct" aria-pressed="false">Doğrular</button>
+      <button type="button" class="filter-btn" data-filter="wrong" aria-pressed="false">Yanlışlar</button>
+      <button type="button" class="filter-btn" data-filter="skip" aria-pressed="false">Cavabsızlar</button>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+</section>
+
+<noscript><p style="padding:16px">Bu imtahan JavaScript ilə işləyir. Davam etmək üçün brauzerdə JavaScript-i aktiv edin.</p></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
